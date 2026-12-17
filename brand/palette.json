@@ -1,0 +1,50 @@
+{
+  "name": "Industrial Slate & Steel Blue",
+  "scope": "06_GitHub_Portfolio public engineering repositories",
+  "standards": {
+    "contrast_rule": "CIELAB delta_L_star >= 12 between contrasting categorical tokens and >= 45 vs canvas",
+    "no_color_first": true,
+    "double_encoding": "Distinct stroke dash patterns, marker shapes (circle/square), and 3-tier line weights"
+  },
+  "colors": {
+    "primary_slate": "#0F172A",
+    "steel_blue": "#0284C7",
+    "steel_blue_dark": "#0369A1",
+    "accent_load": "#B91C1C",
+    "secondary_ok": "#0F766E",
+    "warning_amber": "#B45309",
+    "neutral_muted": "#475569",
+    "surface_canvas": "#FFFFFF",
+    "surface_panel": "#F8FAFC",
+    "fill_plate_a": "#EBF1F6",
+    "fill_plate_b": "#DCE5EE",
+    "fill_bolt": "#E0F2FE",
+    "fill_bolt_head": "#BAE6FD",
+    "fill_washer": "#94A3B8",
+    "border_subtle": "#CBD5E1",
+    "grid_line": "#E2E8F0"
+  },
+  "strokes": {
+    "structure": 2.0,
+    "medium": 1.4,
+    "auxiliary": 0.9,
+    "vector": 2.6
+  },
+  "drafting_style": {
+    "panel_radius": 0,
+    "panel_style": "iso_spec_table",
+    "panel_bg": "#FFFFFF",
+    "panel_header_bg": "#EBF1F6",
+    "panel_border": "#0F172A",
+    "panel_border_width": 1.2,
+    "no_rounded_cards": true
+  },
+  "scientific_colormaps": {
+    "read_only": true,
+    "sequential_stress": "viridis",
+    "sequential_safe": "cividis",
+    "sequential_energy": "inferno",
+    "diverging_margin": "RdBu_r",
+    "prohibited": ["jet", "rainbow", "turbo"]
+  }
+}
