@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="590" viewBox="0 0 1180 590">
+<rect x="0" y="0" width="1180" height="590" rx="0" fill="#FFFFFF"/>
+<rect x="16" y="14" width="1148" height="38" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="28" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Ex. 01 — 3D Cantilever Mesh Convergence, Shear Locking &amp; Roache GCI (AISI A36, CalculiX C3D4 / C3D10 / C3D20R)</text>
+<rect x="16" y="62" width="566" height="370" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="16" y="62" width="566" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="28" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Beam 1A: Slender Cantilever (L/h = 20, P = 500 N)</text>
+<line x1="82" y1="382.0" x2="558" y2="382.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="74" y="386.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0.00</text>
+<line x1="82" y1="319.3" x2="558" y2="319.3" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="74" y="323.3" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">1.00</text>
+<line x1="82" y1="256.5" x2="558" y2="256.5" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="74" y="260.5" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">2.00</text>
+<line x1="82" y1="193.8" x2="558" y2="193.8" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="74" y="197.8" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">3.00</text>
+<line x1="82" y1="131.1" x2="558" y2="131.1" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="74" y="135.1" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">4.00</text>
+<line x1="118.6" y1="106" x2="118.6" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="118.6" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">20</text>
+<line x1="240.7" y1="106" x2="240.7" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="240.7" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">15</text>
+<line x1="362.7" y1="106" x2="362.7" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="362.7" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">10</text>
+<line x1="435.9" y1="106" x2="435.9" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="435.9" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">7</text>
+<line x1="484.8" y1="106" x2="484.8" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="484.8" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">5</text>
+<rect x="82" y="106" width="476" height="276" rx="0" fill="none" stroke="#0F172A" stroke-width="1.1"/>
+<text x="320.0" y="418" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Effective Element Size h_eff (mm) — Coarse → Fine</text>
+<text x="34" y="244.0" text-anchor="middle" transform="rotate(-90 34 244.0)" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Tip Deflection w (mm)</text>
+<line x1="82" y1="130.6" x2="558" y2="130.6" stroke="#0F172A" stroke-width="1.8" stroke-dasharray="3,3"/>
+<text x="88" y="124.6" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Timoshenko w = 4.0078 mm</text>
+<polyline fill="none" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="6,4" points="428.0,261.0 463.5,251.0 520.1,182.7 538.2,170.9"/>
+<polygon points="428.0,256.2 423.8,264.6 432.2,264.6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polygon points="463.5,246.2 459.3,254.6 467.7,254.6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polygon points="520.1,177.9 515.9,186.3 524.3,186.3" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polygon points="538.2,166.1 534.0,174.5 542.4,174.5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polyline fill="none" stroke="#0284C7" stroke-width="2.6" points="428.0,131.3 463.5,131.1 520.1,131.1 538.2,131.0"/>
+<circle cx="428.0" cy="131.3" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<circle cx="463.5" cy="131.1" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<circle cx="520.1" cy="131.1" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<circle cx="538.2" cy="131.0" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<polyline fill="none" stroke="#0F766E" stroke-width="2.6" stroke-dasharray="10,3,2,3" points="118.6,132.1 362.7,131.2 444.1,131.1 484.8,131.0"/>
+<rect x="114.8" y="128.3" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<rect x="358.9" y="127.4" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<rect x="440.3" y="127.3" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<rect x="481.0" y="127.2" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<text x="436.0" y="255.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">Shear Locking (-51.9%)</text>
+<text x="530.2" y="147.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">C3D10: -0.17% | GCI=0.03%</text>
+<rect x="598" y="62" width="566" height="370" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="598" y="62" width="566" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="610" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Beam 1B: Short/Deep Cantilever (L/h = 3, P = 5000 N)</text>
+<line x1="664" y1="351.3" x2="1140" y2="351.3" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="656" y="355.3" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0.08</text>
+<line x1="664" y1="290.0" x2="1140" y2="290.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="656" y="294.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0.10</text>
+<line x1="664" y1="228.7" x2="1140" y2="228.7" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="656" y="232.7" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0.12</text>
+<line x1="664" y1="167.3" x2="1140" y2="167.3" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="656" y="171.3" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0.14</text>
+<line x1="664" y1="106.0" x2="1140" y2="106.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="656" y="110.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0.16</text>
+<line x1="700.6" y1="106" x2="700.6" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="700.6" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">20</text>
+<line x1="822.7" y1="106" x2="822.7" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="822.7" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">15</text>
+<line x1="944.7" y1="106" x2="944.7" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="944.7" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">10</text>
+<line x1="1017.9" y1="106" x2="1017.9" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="1017.9" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">7</text>
+<line x1="1066.8" y1="106" x2="1066.8" y2="382" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="1066.8" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">5</text>
+<rect x="664" y="106" width="476" height="276" rx="0" fill="none" stroke="#0F172A" stroke-width="1.1"/>
+<text x="902.0" y="418" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Effective Element Size h_eff (mm) — Coarse → Fine</text>
+<text x="616" y="244.0" text-anchor="middle" transform="rotate(-90 616 244.0)" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Tip Deflection w (mm)</text>
+<line x1="664" y1="146.8" x2="1140" y2="146.8" stroke="#0F172A" stroke-width="1.8" stroke-dasharray="3,3"/>
+<text x="670" y="140.8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Timoshenko w = 0.1467 mm</text>
+<line x1="664" y1="182.7" x2="1140" y2="182.7" stroke="#475569" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="670" y="195.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Euler-Bernoulli w = 0.1350 mm (+8.67% shear)</text>
+<polyline fill="none" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="6,4" points="978.5,292.4 1058.4,197.3 1098.1,182.1 1118.7,170.0"/>
+<polygon points="978.5,287.6 974.3,296.0 982.7,296.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polygon points="1058.4,192.5 1054.2,200.9 1062.6,200.9" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polygon points="1098.1,177.3 1093.9,185.7 1102.3,185.7" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polygon points="1118.7,165.2 1114.5,173.6 1122.9,173.6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<polyline fill="none" stroke="#0284C7" stroke-width="2.6" points="978.5,151.0 1058.4,149.8 1098.1,150.0 1118.7,149.9"/>
+<circle cx="978.5" cy="151.0" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<circle cx="1058.4" cy="149.8" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<circle cx="1098.1" cy="150.0" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<circle cx="1118.7" cy="149.9" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<polyline fill="none" stroke="#0F766E" stroke-width="2.6" stroke-dasharray="10,3,2,3" points="700.6,150.8 944.7,149.7 1026.1,149.6 1066.8,149.6"/>
+<rect x="696.8" y="147.0" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<rect x="940.9" y="145.9" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<rect x="1022.3" y="145.8" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<rect x="1063.0" y="145.8" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<text x="986.5" y="286.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">Shear Locking (-32.4%)</text>
+<text x="1110.7" y="165.9" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">C3D10: -0.70% | GCI=0.03%</text>
+<rect x="16" y="444" width="1148" height="130" rx="0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"/>
+<line x1="32" y1="466" x2="66" y2="466" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="6,4"/>
+<polygon points="49.0,461.2 44.8,469.6 53.2,469.6" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+<text x="74" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">C3D4 (4-node Tet, Linear)</text>
+<line x1="392" y1="466" x2="426" y2="466" stroke="#0284C7" stroke-width="2.6"/>
+<circle cx="409.0" cy="466.0" r="4.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<text x="434" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">C3D10 (10-node Tet, Quadratic)</text>
+<line x1="752" y1="466" x2="786" y2="466" stroke="#0F766E" stroke-width="2.6" stroke-dasharray="10,3,2,3"/>
+<rect x="765.2" y="462.2" width="7.6" height="7.6" rx="0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.0"/>
+<text x="794" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">C3D20R (20-node Hex, Reduced)</text>
+<line x1="16" y1="484" x2="1164" y2="484" stroke="#0F172A" stroke-width="1.0"/>
+<text x="30" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Beam / Analytical Ref.</text>
+<text x="315" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">C3D4 Fine (Err %)</text>
+<text x="495" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">C3D10 Fine (Err %)</text>
+<text x="680" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">C3D10 GCI_fine</text>
+<text x="835" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">C3D20R Fine (Err %)</text>
+<text x="1020" y="503" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">C3D20R GCI_fine</text>
+<text x="30" y="527" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Beam 1A (Slender, L/h = 20): w_Tim = 4.0078 mm</text>
+<text x="315" y="527" font-family="Consolas, monospace" font-size="11" fill="#0F172A">3.3653 mm (-16.03%)</text>
+<text x="495" y="527" font-family="Consolas, monospace" font-size="11" fill="#0F172A">4.0010 mm (-0.17%)</text>
+<text x="680" y="527" font-family="Consolas, monospace" font-size="11" fill="#0F172A">0.031%</text>
+<text x="835" y="527" font-family="Consolas, monospace" font-size="11" fill="#0F172A">4.0010 mm (-0.17%)</text>
+<text x="1020" y="527" font-family="Consolas, monospace" font-size="11" fill="#0F172A">0.028%</text>
+<text x="30" y="551" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Beam 1B (Short/Deep, L/h = 3): w_Tim = 0.1467 mm</text>
+<text x="315" y="551" font-family="Consolas, monospace" font-size="11" fill="#0F172A">0.1391 mm (-5.16%)</text>
+<text x="495" y="551" font-family="Consolas, monospace" font-size="11" fill="#0F172A">0.1457 mm (-0.70%)</text>
+<text x="680" y="551" font-family="Consolas, monospace" font-size="11" fill="#0F172A">0.029%</text>
+<text x="835" y="551" font-family="Consolas, monospace" font-size="11" fill="#0F172A">0.1458 mm (-0.63%)</text>
+<text x="1020" y="551" font-family="Consolas, monospace" font-size="11" fill="#0F172A">0.003%</text>
+</svg>
