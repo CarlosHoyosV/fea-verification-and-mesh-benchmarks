@@ -1,0 +1,119 @@
+{
+  "benchmark": "ex03_frame_stiffness_vs_fea",
+  "material": {
+    "key": "AISI_A36",
+    "name": "AISI A36 Structural Steel",
+    "E_MPa": 200000.0,
+    "nu": 0.3,
+    "Sy_MPa": 250.0,
+    "rho_kg_m3": 7850.0,
+    "kappa": 0.8333333333333334
+  },
+  "spec": {
+    "H_mm": 1200.0,
+    "L_mm": 1800.0,
+    "b_mm": 40.0,
+    "h_mm": 40.0,
+    "Fx_N": 4000.0,
+    "Fy_N": -10000.0
+  },
+  "solver": "Direct Stiffness [K]{d}={F} vs. CalculiX 2.23 C3D10 + Gmsh 4.15.2",
+  "direct_stiffness_eb": {
+    "formulation": "Euler-Bernoulli 6-DOF",
+    "area_mm2": 1600.0,
+    "I_mm4": 213333.3333,
+    "displacements": {
+      "N2_ux_mm": 10.813686,
+      "N2_uy_mm": -0.014751,
+      "N2_rz_rad": -0.0186296,
+      "N3_ux_mm": 10.802133,
+      "N3_uy_mm": -12.48212,
+      "N3_rz_rad": 0.0033701,
+      "N4_ux_mm": 10.79058,
+      "N4_uy_mm": -0.022749,
+      "N4_rz_rad": 0.0051225
+    },
+    "reactions": {
+      "Rx1_N": 107.877,
+      "Ry1_N": 3933.474,
+      "Mz1_Nmm": 597660.11,
+      "Rx5_N": -4107.877,
+      "Ry5_N": 6066.526,
+      "Mz5_Nmm": 2282592.69
+    },
+    "equilibrium_residual": {
+      "sum_Fx_N": -0.0,
+      "sum_Fy_N": 0.0,
+      "sum_Mz_Nmm": 1e-06
+    },
+    "max_combined_stress_MPa": 266.29
+  },
+  "direct_stiffness_timoshenko": {
+    "formulation": "Timoshenko 6-DOF",
+    "area_mm2": 1600.0,
+    "I_mm4": 213333.3333,
+    "displacements": {
+      "N2_ux_mm": 10.842067,
+      "N2_uy_mm": -0.014752,
+      "N2_rz_rad": -0.018661,
+      "N3_ux_mm": 10.830522,
+      "N3_uy_mm": -12.53638,
+      "N3_rz_rad": 0.0033587,
+      "N4_ux_mm": 10.818978,
+      "N4_uy_mm": -0.022748,
+      "N4_rz_rad": 0.0051373
+    },
+    "reactions": {
+      "Rx1_N": 104.686,
+      "Ry1_N": 3933.802,
+      "Mz1_Nmm": 600690.86,
+      "Rx5_N": -4104.686,
+      "Ry5_N": 6066.198,
+      "Mz5_Nmm": 2280153.25
+    },
+    "equilibrium_residual": {
+      "sum_Fx_N": -0.0,
+      "sum_Fy_N": 0.0,
+      "sum_Mz_Nmm": 1e-06
+    },
+    "max_combined_stress_MPa": 266.39
+  },
+  "calculix_3d_c3d10": {
+    "lc_mm": 14.0,
+    "nodes": 20114,
+    "elements": 9157,
+    "displacements": {
+      "N2_ux_mm": 10.74452,
+      "N2_uy_mm": -0.004885,
+      "N3_ux_mm": 10.710934,
+      "N3_uy_mm": -12.358743,
+      "N4_ux_mm": 10.65723,
+      "N4_uy_mm": -0.016898
+    },
+    "reactions": {
+      "Rx1_N": 134.757,
+      "Ry1_N": 3921.599,
+      "Mz1_Nmm": 580683.85,
+      "Rx5_N": -4134.755,
+      "Ry5_N": 6078.401,
+      "Mz5_Nmm": 2288252.86
+    },
+    "equilibrium_residual": {
+      "sum_Fx_N": 0.0016,
+      "sum_Fy_N": -0.0001
+    },
+    "max_nodal_vm_MPa": 326.72
+  },
+  "comparison_fea_vs_eb": {
+    "N2_ux_diff_pct": -0.64,
+    "N3_ux_diff_pct": -0.844,
+    "N3_uy_diff_pct": 0.988,
+    "N4_ux_diff_pct": -1.236,
+    "Ry1_diff_pct": -0.302,
+    "Ry5_diff_pct": 0.196,
+    "Rx5_diff_pct": -0.654,
+    "Rx1_norm_Fx_diff_pct": 0.672,
+    "Mz1_diff_pct": -2.84,
+    "Mz5_diff_pct": 0.248
+  }
+}
