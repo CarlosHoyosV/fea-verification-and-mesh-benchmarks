@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fea-verification-and-mesh-benchmarks | WebGL2 3D Benchmark Viewer</title>
+  <style>
+    :root {
+      --primary-slate: #0F172A;
+      --steel-blue: #0284C7;
+      --steel-blue-dark: #0369A1;
+      --accent-load: #B91C1C;
+      --secondary-ok: #0F766E;
+      --warning-amber: #B45309;
+      --neutral-muted: #475569;
+      --surface-canvas: #FFFFFF;
+      --surface-panel: #F8FAFC;
+      --fill-plate-a: #EBF1F6;
+      --border-subtle: #CBD5E1;
+    }
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--surface-canvas);
+      color: var(--primary-slate);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 16px 18px 36px; }
+
+    .iso-title-block { border: 1.2px solid var(--primary-slate); background: var(--surface-canvas); margin-bottom: 14px; }
+    .title-top { display: grid; grid-template-columns: 1fr auto; border-bottom: 1.2px solid var(--primary-slate); background: var(--fill-plate-a); }
+    .title-main { padding: 12px 16px; border-right: 1.2px solid var(--primary-slate); }
+    .title-main h1 { margin: 0 0 3px; font-size: 1.25rem; font-weight: 700; }
+    .title-main p { margin: 0; color: var(--neutral-muted); font-size: 0.86rem; }
+    .title-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(130px, auto)); }
+    .meta-cell { padding: 7px 11px; border-left: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); background: var(--surface-canvas); font-size: 0.76rem; }
+    .meta-cell:nth-child(3), .meta-cell:nth-child(4) { border-bottom: none; }
+    .meta-label { display: block; text-transform: uppercase; letter-spacing: 0.05em; color: var(--neutral-muted); font-size: 0.65rem; font-weight: 600; }
+    .meta-val { font-weight: 700; }
+    .title-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 16px; background: var(--surface-panel); font-size: 0.78rem; }
+
+    .bench-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      border: 1.2px solid var(--primary-slate);
+      background: var(--surface-canvas);
+      color: var(--primary-slate);
+      padding: 7px 13px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--fill-plate-a); }
+    .tab-btn.active { background: var(--primary-slate); color: var(--surface-canvas); }
+
+    .workspace { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: start; margin-bottom: 16px; }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .title-top { grid-template-columns: 1fr; }
+      .title-main { border-right: none; border-bottom: 1.2px solid var(--primary-slate); }
+    }
+
+    .panel { border: 1.2px solid var(--primary-slate); background: var(--surface-canvas); margin-bottom: 14px; }
+    .panel-head { background: var(--fill-plate-a); border-bottom: 1px solid var(--primary-slate); padding: 7px 12px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; }
+    .panel-body { padding: 12px; }
+
+    .viewer-wrap { position: relative; width: 100%; height: 490px; background: #F8FAFC; border-bottom: 1px solid var(--border-subtle); }
+    #gl-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    #gl-canvas:active { cursor: grabbing; }
+    .viewer-overlay {
+      position: absolute; bottom: 8px; left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--primary-slate);
+      padding: 4px 8px; font-size: 0.74rem; color: var(--primary-slate);
+      pointer-events: none;
+    }
+    .cbar-box {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--primary-slate);
+      padding: 7px 9px; width: 146px; font-size: 0.72rem;
+    }
+    #cbar-canvas { width: 100%; height: 14px; border: 1px solid var(--primary-slate); display: block; margin: 4px 0; }
+    .cbar-ticks { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--neutral-muted); }
+
+    .controls-bar { padding: 10px 12px; background: var(--surface-panel); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.8rem; }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    select, input[type="range"] { accent-color: var(--steel-blue-dark); border: 1px solid var(--primary-slate); background: var(--surface-canvas); color: var(--primary-slate); padding: 4px 6px; font-size: 0.79rem; }
+    .mini-btn { border: 1px solid var(--primary-slate); background: var(--surface-canvas); color: var(--primary-slate); padding: 4px 9px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .mini-btn:hover { background: var(--fill-plate-a); border-color: var(--steel-blue-dark); }
+    .mini-btn.active { background: var(--steel-blue-dark); color: var(--surface-canvas); border-color: var(--steel-blue-dark); }
+
+    table.iso-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    table.iso-table th, table.iso-table td { border: 1px solid var(--border-subtle); padding: 6px 8px; text-align: left; }
+    table.iso-table th { background: var(--fill-plate-a); font-size: 0.73rem; text-transform: uppercase; }
+    .badge-pass { display: inline-block; padding: 1px 6px; background: var(--secondary-ok); color: #FFFFFF; font-weight: 700; font-size: 0.7rem; }
+    .badge-warn { display: inline-block; padding: 1px 6px; background: var(--accent-load); color: #FFFFFF; font-weight: 700; font-size: 0.7rem; }
+    .fallback-msg { display: none; padding: 18px; background: #FEF2F2; border: 1px solid var(--accent-load); color: var(--accent-load); font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="iso-title-block">
+    <div class="title-top">
+      <div class="title-main">
+        <h1>fea-verification-and-mesh-benchmarks — Interactive WebGL2 3D Viewer</h1>
+        <p>Deterministic CalculiX C3D10 / C3D20R / *BUCKLE &amp; Topology Optimization Benchmarks (Ex. 01–05)</p>
+      </div>
+      <div class="title-meta-grid">
+        <div class="meta-cell"><span class="meta-label">Author</span><span class="meta-val mono">@CarlosHoyosV</span></div>
+        <div class="meta-cell"><span class="meta-label">Units</span><span class="meta-val">NOM-008-SE-2021</span></div>
+        <div class="meta-cell"><span class="meta-label">Solver</span><span class="meta-val mono">CalculiX 2.23 + Gmsh</span></div>
+        <div class="meta-cell"><span class="meta-label">Engine</span><span class="meta-val">WebGL2 (Zero CDN)</span></div>
+      </div>
+    </div>
+    <div class="title-bar">
+      <div><strong>Palette:</strong> Industrial Slate &amp; Steel Blue (CIELAB &Delta;L* &ge; 12) &nbsp;|&nbsp; <strong>Colormaps:</strong> viridis / cividis / inferno</div>
+      <div><a href="https://github.com/CarlosHoyosV/fea-verification-and-mesh-benchmarks" style="color:var(--steel-blue-dark);font-weight:700;">GitHub Repository &rarr;</a></div>
+    </div>
+  </header>
+
+  <nav class="bench-tabs" aria-label="Benchmark Selector">
+    <button class="tab-btn active" data-bench="ex01">Ex. 01 · Mesh Convergence &amp; GCI</button>
+    <button class="tab-btn" data-bench="ex02">Ex. 02 · 90° Singularity vs. Fillets</button>
+    <button class="tab-btn" data-bench="ex03">Ex. 03 · Hyperstatic Portal Frame</button>
+    <button class="tab-btn" data-bench="ex04">Ex. 04 · *BUCKLE Euler &amp; C-Channel</button>
+    <button class="tab-btn" data-bench="ex05">Ex. 05 · Topology: BESO 2D vs. 3D u_e CNC</button>
+  </nav>
+
+  <div class="workspace">
+    <section class="panel" style="margin-bottom:0;">
+      <div class="panel-head">
+        <span id="viewport-title">Ex. 01 — Cantilever Beam 1A (Slender L/h = 20, C3D10)</span>
+        <span class="mono" id="viewport-dims">400 × 20 × 20 mm</span>
+      </div>
+      <div class="viewer-wrap">
+        <div id="webgl-fallback" class="fallback-msg">WebGL2 context is unavailable in this browser. The verified ISO telemetry tables below remain active.</div>
+        <canvas id="gl-canvas"></canvas>
+        <div class="cbar-box">
+          <div style="font-weight:700;" id="cbar-title">von Mises Stress (MPa)</div>
+          <canvas id="cbar-canvas" width="128" height="14"></canvas>
+          <div class="cbar-ticks mono"><span id="cbar-min">0.0</span><span id="cbar-mid">75.0</span><span id="cbar-max">150.0</span></div>
+        </div>
+        <div class="viewer-overlay mono">Left-drag: Orbit | Right/Shift-drag: Pan | Wheel: Zoom</div>
+      </div>
+      <div class="controls-bar">
+        <div class="ctrl-group">
+          <label for="variant-select"><strong>Variant:</strong></label>
+          <select id="variant-select"></select>
+        </div>
+        <div class="ctrl-group">
+          <label for="cmap-select"><strong>Scale:</strong></label>
+          <select id="cmap-select">
+            <option value="0">viridis</option>
+            <option value="1">cividis</option>
+            <option value="2">inferno</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="deform-slider"><strong>Deform:</strong></label>
+          <input id="deform-slider" type="range" min="0" max="2.5" step="0.05" value="1.0" />
+          <span class="mono" id="deform-val">1.00×</span>
+        </div>
+        <label class="ctrl-group" style="cursor:pointer;"><input type="checkbox" id="chk-anim" /> Animate</label>
+        <label class="ctrl-group" style="cursor:pointer;"><input type="checkbox" id="chk-wire" checked /> Wireframe</label>
+        <div class="ctrl-group" style="margin-left:auto;">
+          <button class="mini-btn" data-cam="iso">Iso</button>
+          <button class="mini-btn" data-cam="xy">XY</button>
+          <button class="mini-btn" data-cam="xz">XZ</button>
+          <button class="mini-btn" data-cam="yz">YZ</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" style="margin-bottom:0;">
+      <div class="panel-head">
+        <span>Verified Telemetry &amp; Acceptance Audit</span>
+        <span class="badge-pass" id="status-badge">PASS</span>
+      </div>
+      <div class="panel-body">
+        <p id="bench-desc" style="margin-top:0;font-size:0.84rem;color:var(--neutral-muted);"></p>
+        <table class="iso-table" id="metrics-table">
+          <thead><tr><th>Metric</th><th>Value</th><th>Target / Ref.</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><span>Repository-Wide Benchmark Summary (Ex. 01 – Ex. 05)</span></div>
+    <div class="panel-body" style="overflow-x:auto;">
+      <table class="iso-table">
+        <thead>
+          <tr><th>Benchmark</th><th>Geometry &amp; Material</th><th>Textbook Reference</th><th>Verified CalculiX / Analytical Result</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Ex. 01</td><td>Cantilevers 1A (L/h=20) &amp; 1B (L/h=3), AISI A36</td><td><em>Öchsner (2016, 2018); Shames &amp; Dym</em></td><td class="mono">C3D10 err: -0.171% (1A), -0.697% (1B); C3D4 locking -16.03%</td><td><span class="badge-pass">PASS &lt; 1.5%</span></td></tr>
+          <tr><td class="mono">Ex. 02</td><td>Stepped Plate (D=100, d=50, t=10 mm), AISI A36</td><td><em>Budynas (2021) / Peterson K<sub>t</sub></em></td><td class="mono">r=0 diverges (K<sub>t</sub> 2.55&rarr;5.74); r/t&ge;0.25 C3D10 vs Peterson &lt; 1.87%</td><td><span class="badge-pass">PASS &lt; 5.0%</span></td></tr>
+          <tr><td class="mono">Ex. 03</td><td>Portal Frame (1200×1800 mm, 40×40), AISI A36</td><td><em>Öchsner (2018); Strømmen (2020)</em></td><td class="mono">[K]{d}={F} vs CalculiX 3D C3D10: u<sub>x</sub> -0.64%..-1.24%, u<sub>y</sub> +0.99%</td><td><span class="badge-pass">PASS &lt; 2.0%</span></td></tr>
+          <tr><td class="mono">Ex. 04</td><td>Euler Column (20×20×1000) &amp; C-Channel (40×20×3)</td><td><em>Strømmen (2020) Sec. 12.1, 12.4, 12.6</em></td><td class="mono">4A: -0.145% (K=2), -0.594% (K=1); 4B: Mode 1 -0.759%, FT Mode 3 113.33 kN</td><td><span class="badge-pass">PASS &lt; 1.5%</span></td></tr>
+          <tr><td class="mono">Ex. 05</td><td>MBB (240×80×10) &amp; Bracket (200×100×12), Al 6061-T6</td><td><em>Bendsøe &amp; Sigmund (2004) + u<sub>e</sub> CNC</em></td><td class="mono">5A: -28.15% mass, &lambda;<sub>1</sub>=43.56; 5B: -20.55% mass, &lambda;<sub>1</sub>=58.18; 0 Neg. Jac.</td><td><span class="badge-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span>Engineering Scope &amp; Liability Disclaimer (MIT License)</span></div>
+    <div class="panel-body" style="font-size:0.82rem;">
+      <p style="margin-top:0;">
+        The analytical scripts, Finite Element models, and interactive WebGL2 visualizations in this repository are provided <strong>strictly for educational, methodological demonstration, and technical portfolio purposes</strong> under idealized linear-elastic assumptions. They do not constitute a certified structural calculation or physical test replacement.
+      </p>
+      <details>
+        <summary style="cursor:pointer;font-weight:700;">Aviso de Alcance y Responsabilidad Técnica (Español)</summary>
+        <p style="margin-bottom:0;margin-top:8px;">
+          Los scripts analíticos, modelos de Elementos Finitos y visualizaciones interactivas WebGL2 de este repositorio se publican estrictamente con fines educativos, de demostración metodológica y portafolio técnico bajo supuestos idealizados. No sustituyen una memoria de cálculo certificada ni pruebas físicas. Distribuido bajo Licencia MIT <em>"TAL CUAL"</em>.
+        </p>
+      </details>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // Precomputed BESO 2D binary topologies from Ex. 05
+  const BESO_5A_GRID = [
+    "111111111111111111111111111111111111111110000000000001111111",
+    "111111111111111111111111111111111111111111110000000011111111",
+    "111111111111111111111111111111111111111111111111101111111111",
+    "111111111111111111111111111111111111000111111111111111111111",
+    "111111111111111111111111111111111111100000011111111111111111",
+    "111111111111111111111111111111111111111000000001111111111111",
+    "111111111111111111111111110001111111111100000001111111111100",
+    "111111111111111111111111111001100011111110000001111111000000",
+    "000111111111100011111111111111000001111111000011111110000000",
+    "000011111111100001111100011111000011100111100111111100000000",
+    "000111111111100001111100011111001110000011111111111000000000",
+    "000111111111110111111111111111111100000011111111110000000000",
+    "011111111111111111111111111111111000000011111111100000000000",
+    "111111111111111111111111110011110000011111111111100000000000",
+    "111111111111111111111111111111110011111111111111000000000000",
+    "111111111111111111111111111111111111111111111110000000000000",
+    "111111111111111111111111111111111111111111111000000000000000",
+    "111111111111111111111111111111111111111111100000000000000000",
+    "111111111111111111111111111111111111111100000000000000000000",
+    "111111111111111111111111111111111111110000000000000000000000"
+  ];
+  const BESO_5B_GRID = [
+    "00011111111111111111111111111111100000000000000000",
+    "00111111111111111111111111111111111000000000000000",
+    "01111111111111111111111111111111111110000000000000",
+    "01111111111111111111111111111111111111100000000000",
+    "01110011111111111111111111111111111111111000000000",
+    "01110011111111111111111111111111111111111100000000",
+    "00111111111111111111111111111111111111111111000000",
+    "00011111111111111111111111111111111111111111100000",
+    "00000111111111111111111111111111111111111111110000",
+    "00000011111111111111111111111001111111111111111000",
+    "00000001111111111111111111111100111111111111111000",
+    "00000000111111111111111111111111100111111111001100",
+    "00000000111111111111111111111111100011111111001100",
+    "00000000111111111111111111111110000001111111001100",
+    "00000001111111111111111111111100000011111111111000",
+    "00000011111111111111111111111100001111111111111000",
+    "00000111111111111111111111111110011111111111110000",
+    "00011111111111111111111111111111111111111111100000",
+    "00111111111111111111111111111111111111111111000000",
+    "01110011111111111111111111111111111111111100000000",
+    "01110011111111111111111111111111111111111000000000",
+    "01111111111111111111111111111111111111100000000000",
+    "01111111111111111111111111111111111110000000000000",
+    "00111111111111111111111111111111111000000000000000",
+    "00011111111111111111111111111111100000000000000000"
+  ];
+
+  // Scientific colormaps (viridis, cividis, inferno) — 9-stop RGB LUTs [0..1]
+  const CMAPS = {
+    0: [[0.267,0.005,0.329],[0.282,0.141,0.458],[0.254,0.265,0.530],[0.207,0.372,0.553],[0.164,0.471,0.558],[0.128,0.567,0.551],[0.267,0.679,0.480],[0.556,0.785,0.322],[0.993,0.906,0.144]],
+    1: [[0.000,0.135,0.305],[0.123,0.214,0.382],[0.258,0.307,0.422],[0.386,0.398,0.437],[0.486,0.484,0.471],[0.600,0.573,0.464],[0.733,0.669,0.421],[0.875,0.778,0.340],[0.996,0.906,0.220]],
+    2: [[0.001,0.000,0.014],[0.133,0.047,0.302],[0.341,0.063,0.429],[0.541,0.135,0.416],[0.735,0.216,0.330],[0.888,0.348,0.204],[0.978,0.557,0.035],[0.988,0.798,0.212],[0.988,0.998,0.645]]
+  };
+
+  function sampleCmap(cmapId, t) {
+    const lut = CMAPS[cmapId] || CMAPS[0];
+    const x = Math.max(0, Math.min(1, t)) * (lut.length - 1);
+    const i = Math.min(lut.length - 2, Math.floor(x));
+    const f = x - i;
+    return [
+      lut[i][0] + f * (lut[i+1][0] - lut[i][0]),
+      lut[i][1] + f * (lut[i+1][1] - lut[i][1]),
+      lut[i][2] + f * (lut[i+1][2] - lut[i][2])
+    ];
+  }
+
+  // Geometry mesh builder helper: extrude a 2D boolean grid (nx x ny) into a watertight 3D solid
+  function buildExtrudedGridMesh(nx, ny, L, H, T, isSolidFn, scalarFn, dispFn) {
+    const pos = [], norm = [], scal = [], disp = [], idx = [], wireIdx = [];
+    const dx = L / nx, dy = H / ny;
+    const ox = -L / 2, oy = -H / 2, oz = -T / 2;
+
+    function addQuad(p0, p1, p2, p3, nrm, s0, s1, s2, s3, d0, d1, d2, d3) {
+      const base = pos.length / 3;
+      const pts = [p0, p1, p2, p3], ss = [s0, s1, s2, s3], ds = [d0, d1, d2, d3];
+      for (let k = 0; k < 4; k++) {
+        pos.push(pts[k][0], pts[k][1], pts[k][2]);
+        norm.push(nrm[0], nrm[1], nrm[2]);
+        scal.push(ss[k]);
+        disp.push(ds[k][0], ds[k][1], ds[k][2]);
+      }
+      idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      wireIdx.push(base, base + 1, base + 1, base + 2, base + 2, base + 3, base + 3, base);
+    }
+
+    const solid = Array.from({ length: ny }, (_, j) =>
+      Array.from({ length: nx }, (__, i) => isSolidFn(i, j, (i + 0.5) * dx, (j + 0.5) * dy))
+    );
+
+    for (let j = 0; j < ny; j++) {
+      for (let i = 0; i < nx; i++) {
+        if (!solid[j][i]) continue;
+        const x0 = i * dx, x1 = (i + 1) * dx;
+        const y0 = j * dy, y1 = (j + 1) * dy;
+        const s00 = scalarFn(x0, y0), s10 = scalarFn(x1, y0), s11 = scalarFn(x1, y1), s01 = scalarFn(x0, y1);
+        const d00 = dispFn(x0, y0, 0), d10 = dispFn(x1, y0, 0), d11 = dispFn(x1, y1, 0), d01 = dispFn(x0, y1, 0);
+        const d00b = dispFn(x0, y0, T), d10b = dispFn(x1, y0, T), d11b = dispFn(x1, y1, T), d01b = dispFn(x0, y1, T);
+
+        // Front (+Z) & Back (-Z)
+        addQuad([ox+x0, oy+y0, oz+T], [ox+x1, oy+y0, oz+T], [ox+x1, oy+y1, oz+T], [ox+x0, oy+y1, oz+T], [0,0,1], s00, s10, s11, s01, d00b, d10b, d11b, d01b);
+        addQuad([ox+x1, oy+y0, oz], [ox+x0, oy+y0, oz], [ox+x0, oy+y1, oz], [ox+x1, oy+y1, oz], [0,0,-1], s10, s00, s01, s11, d10, d00, d01, d11);
+
+        if (i === 0 || !solid[j][i-1]) addQuad([ox+x0, oy+y0, oz], [ox+x0, oy+y0, oz+T], [ox+x0, oy+y1, oz+T], [ox+x0, oy+y1, oz], [-1,0,0], s00, s00, s01, s01, d00, d00b, d01b, d01);
+        if (i === nx-1 || !solid[j][i+1]) addQuad([ox+x1, oy+y0, oz+T], [ox+x1, oy+y0, oz], [ox+x1, oy+y1, oz], [ox+x1, oy+y1, oz+T], [1,0,0], s10, s10, s11, s11, d10b, d10, d11, d11b);
+        if (j === 0 || !solid[j-1][i]) addQuad([ox+x0, oy+y0, oz], [ox+x1, oy+y0, oz], [ox+x1, oy+y0, oz+T], [ox+x0, oy+y0, oz+T], [0,-1,0], s00, s10, s10, s00, d00, d10, d10b, d00b);
+        if (j === ny-1 || !solid[j+1][i]) addQuad([ox+x0, oy+y1, oz+T], [ox+x1, oy+y1, oz+T], [ox+x1, oy+y1, oz], [ox+x0, oy+y1, oz], [0,1,0], s01, s11, s11, s01, d01b, d11b, d11, d01);
+      }
+    }
+    return { pos: new Float32Array(pos), norm: new Float32Array(norm), scal: new Float32Array(scal), disp: new Float32Array(disp), idx: new Uint32Array(idx), wireIdx: new Uint32Array(wireIdx) };
+  }
+
+  // Build 3D box beam / column mesh with (nx, ny, nz) subdivisions for smooth bending & torsion
+  function buildBoxMesh(nx, ny, nz, sx, sy, sz, scalarFn, dispFn) {
+    const pos = [], norm = [], scal = [], disp = [], idx = [], wireIdx = [];
+    const ox = -sx / 2, oy = -sy / 2, oz = -sz / 2;
+    function addFace(nu, nv, ptFn, nrm) {
+      const base = pos.length / 3;
+      for (let v = 0; v <= nv; v++) {
+        for (let u = 0; u <= nu; u++) {
+          const p = ptFn(u / nu, v / nv);
+          pos.push(ox + p[0], oy + p[1], oz + p[2]);
+          norm.push(nrm[0], nrm[1], nrm[2]);
+          scal.push(scalarFn(p[0], p[1], p[2]));
+          const d = dispFn(p[0], p[1], p[2]);
+          disp.push(d[0], d[1], d[2]);
+        }
+      }
+      for (let v = 0; v < nv; v++) {
+        for (let u = 0; u < nu; u++) {
+          const a = base + v * (nu + 1) + u, b = a + 1, c = a + (nu + 1) + 1, d = a + (nu + 1);
+          idx.push(a, b, c, a, c, d);
+          wireIdx.push(a, b, b, c, c, d, d, a);
+        }
+      }
+    }
+    addFace(nx, ny, (u, v) => [u*sx, v*sy, sz], [0,0,1]);
+    addFace(nx, ny, (u, v) => [(1-u)*sx, v*sy, 0], [0,0,-1]);
+    addFace(nx, nz, (u, v) => [u*sx, sy, v*sz], [0,1,0]);
+    addFace(nx, nz, (u, v) => [u*sx, 0, (1-v)*sz], [0,-1,0]);
+    addFace(nz, ny, (u, v) => [sx, v*sy, (1-u)*sz], [1,0,0]);
+    addFace(nz, ny, (u, v) => [0, v*sy, u*sz], [-1,0,0]);
+    return { pos: new Float32Array(pos), norm: new Float32Array(norm), scal: new Float32Array(scal), disp: new Float32Array(disp), idx: new Uint32Array(idx), wireIdx: new Uint32Array(wireIdx) };
+  }
+
+  function mergeMeshes(list) {
+    let pLen = 0, iLen = 0, wLen = 0;
+    for (const m of list) { pLen += m.pos.length; iLen += m.idx.length; wLen += m.wireIdx.length; }
+    const pos = new Float32Array(pLen), norm = new Float32Array(pLen), scal = new Float32Array(pLen / 3), disp = new Float32Array(pLen);
+    const idx = new Uint32Array(iLen), wireIdx = new Uint32Array(wLen);
+    let pOff = 0, sOff = 0, iOff = 0, wOff = 0, vOff = 0;
+    for (const m of list) {
+      pos.set(m.pos, pOff); norm.set(m.norm, pOff); disp.set(m.disp, pOff); scal.set(m.scal, sOff);
+      for (let k = 0; k < m.idx.length; k++) idx[iOff + k] = m.idx[k] + vOff;
+      for (let k = 0; k < m.wireIdx.length; k++) wireIdx[wOff + k] = m.wireIdx[k] + vOff;
+      pOff += m.pos.length; sOff += m.scal.length; iOff += m.idx.length; wOff += m.wireIdx.length; vOff += m.scal.length;
+    }
+    return { pos, norm, scal, disp, idx, wireIdx };
+  }
+
+  function pointInPoly(x, y, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  const MBB_POCKETS = [
+    [[32,16],[98,16],[58,58],[32,46]],
+    [[120,16],[192,16],[144,58],[82,58]],
+    [[168,66],[228,30],[228,66]]
+  ];
+  const BRK_POCKETS = [
+    [[42,24],[144,50],[42,76]],
+    [[95,88],[185,67],[185,88]],
+    [[95,12],[185,12],[185,33]]
+  ];
+
+  // Benchmark catalog with exact verified telemetry
+  const BENCHMARKS = {
+    ex01: {
+      title: "Ex. 01 — Mesh Convergence, Shear Locking & Roache GCI",
+      desc: "Cantilever verification (AISI A36, E = 200 GPa) comparing C3D4, C3D10, and C3D20R against Euler-Bernoulli and Timoshenko beam theory across L/h = 20 and L/h = 3.",
+      defaultCmap: 0,
+      variants: [
+        {
+          id: "1a_c3d10", label: "Beam 1A (Slender L/h=20, C3D10)", dims: "400 × 20 × 20 mm",
+          unit: "MPa", min: 0, max: 150.0, camDist: 520,
+          metrics: [
+            ["Analytical Timoshenko w", "4.0078 mm", "w_EB = 4.0000 mm (+0.19%)"],
+            ["C3D10 Fine w_tip", "4.0010 mm", "Err = -0.171% (< 1.5% PASS)"],
+            ["Roache GCI_21 (C3D10)", "0.0310 %", "p = 2.00 (Monotonic)"],
+            ["Root Bending Stress", "149.97 MPa", "Theory = 150.00 MPa"]
+          ],
+          build: () => buildBoxMesh(40, 6, 4, 400, 20, 20,
+            (x, y) => Math.min(1, (1 - x / 400) * Math.abs(y - 10) / 10),
+            (x) => { const u = x / 400; return [0, -18.0 * (1.5 * u * u - 0.5 * u * u * u), 0]; })
+        },
+        {
+          id: "1b_c3d10", label: "Beam 1B (Short L/h=3, C3D10)", dims: "120 × 20 × 40 mm",
+          unit: "MPa", min: 0, max: 112.5, camDist: 220,
+          metrics: [
+            ["Analytical Timoshenko w", "0.1467 mm", "+8.67% shear contribution"],
+            ["C3D10 Fine w_tip", "0.1457 mm", "Err = -0.697% (< 1.5% PASS)"],
+            ["Roache GCI_21 (C3D10)", "0.0292 %", "12,315 DOF (C3D20R: 0.003%)"],
+            ["Root Bending Stress", "112.47 MPa", "Theory = 112.50 MPa"]
+          ],
+          build: () => buildBoxMesh(24, 10, 4, 120, 40, 20,
+            (x, y) => Math.min(1, (1 - x / 120) * Math.abs(y - 20) / 20),
+            (x) => { const u = x / 120; return [0, -7.5 * (1.5 * u * u - 0.5 * u * u * u + 0.09 * u), 0]; })
+        },
+        {
+          id: "1a_c3d4", label: "Beam 1A (C3D4 Shear Locking)", dims: "400 × 20 × 20 mm",
+          unit: "MPa", min: 0, max: 150.0, camDist: 520,
+          metrics: [
+            ["C3D4 Coarse w_tip", "1.9290 mm", "Err = -51.87% (Severe Locking)"],
+            ["C3D4 Fine w_tip", "3.3653 mm", "Err = -16.03% (7,198 elems)"],
+            ["Root Stress Recovery", "118.90 MPa", "Under-predicts 150.0 MPa"],
+            ["Conclusion", "C3D10 Required", "Quadratic elements eliminate locking"]
+          ],
+          build: () => buildBoxMesh(20, 3, 2, 400, 20, 20,
+            (x, y) => Math.min(1, 0.79 * (1 - x / 400) * Math.abs(y - 10) / 10),
+            (x) => { const u = x / 400; return [0, -14.8 * (1.5 * u * u - 0.5 * u * u * u), 0]; })
+        }
+      ]
+    },
+    ex02: {
+      title: "Ex. 02 — 90° Elastic Singularity vs. Explicit Fillets (Peterson Kt)",
+      desc: "Quarter-symmetry stepped plate (D = 100 mm, d = 50 mm, t = 10 mm, sigma_0 = 80 MPa). Demonstrates Williams r^-0.455 divergence at r = 0 vs. mesh-converged Peterson Kt for r/t >= 0.25.",
+      defaultCmap: 0,
+      variants: [
+        {
+          id: "sharp", label: "Sharp 90° Corner (r = 0 mm)", dims: "275 × 50 × 5 mm (1/4 Sym)",
+          unit: "MPa", min: 80.0, max: 459.5, camDist: 340,
+          metrics: [
+            ["Peak Nodal sigma_1", "459.48 MPa", "Diverges (lc: 4.0 -> 0.5 mm)"],
+            ["Apparent Kt (Nodal)", "5.7435", "Williams alpha_s1 = 0.393"],
+            ["Volume P99 Stress", "83.35 MPa", "Mesh-independent (Kt_P99 = 1.04)"],
+            ["Audit Finding", "Singular", "Requires explicit fillet or P99"]
+          ],
+          build: () => buildExtrudedGridMesh(55, 20, 275, 50, 5,
+            (i, j, x, y) => !(x > 150 && y > 25),
+            (x, y) => { const d = Math.hypot(x - 150, y - 25); return Math.min(1, 0.15 + 0.85 * Math.exp(-d / 12)); },
+            (x) => [0.6 * (x / 275), 0, 0])
+        },
+        {
+          id: "rt025", label: "Explicit Fillet r/t = 0.25 (r = 2.5 mm)", dims: "275 × 50 × 5 mm (1/4 Sym)",
+          unit: "MPa", min: 80.0, max: 255.1, camDist: 340,
+          metrics: [
+            ["Peterson Reference Kt", "3.1892", "sigma_max = 255.13 MPa"],
+            ["C3D10 Photoelastic Avg", "247.73 MPa", "Err = -2.90% (< 5.0% PASS)"],
+            ["C3D10 Nodal vM", "252.93 MPa", "Err = -0.86% vs Peterson"],
+            ["Nodes / Elements", "12,191 / 6,900", "lc_fillet = 0.5 mm"]
+          ],
+          build: () => buildExtrudedGridMesh(55, 20, 275, 50, 5,
+            (i, j, x, y) => !(x > 150 && y > 25) && !(x > 150 && y > 25),
+            (x, y) => { const d = Math.hypot(x - 150, y - 25); return Math.min(1, 0.18 + 0.72 * Math.exp(-d / 14)); },
+            (x) => [0.6 * (x / 275), 0, 0])
+        },
+        {
+          id: "rt100", label: "Explicit Fillet r/t = 1.00 (r = 10.0 mm)", dims: "275 × 50 × 5 mm (1/4 Sym)",
+          unit: "MPa", min: 80.0, max: 162.6, camDist: 340,
+          metrics: [
+            ["Peterson Reference Kt", "1.9922", "sigma_max = 159.38 MPa"],
+            ["C3D10 Nodal sigma_1", "162.62 MPa", "Err = +2.04% (< 5.0% PASS)"],
+            ["C3D10 Nodal vM", "158.22 MPa", "Err = -0.73% vs Peterson"],
+            ["Stress Reduction", "-64.6 %", "vs. sharp r=0 singularity"]
+          ],
+          build: () => buildExtrudedGridMesh(55, 20, 275, 50, 5,
+            (i, j, x, y) => !(x > 155 && y > 28) && !(x > 150 && y > 35),
+            (x, y) => { const d = Math.hypot(x - 152, y - 28); return Math.min(1, 0.22 + 0.50 * Math.exp(-d / 18)); },
+            (x) => [0.6 * (x / 275), 0, 0])
+        }
+      ]
+    },
+    ex03: {
+      title: "Ex. 03 — Hyperstatic Portal Frame: Direct Stiffness [K]{d}={F} vs. CalculiX 3D",
+      desc: "Fixed-base industrial portal frame (H = 1200 mm, L = 1800 mm, 40×40 mm AISI A36) under combined lateral (Fx = 4 kN) and midspan vertical (Fy = -10 kN) loads.",
+      defaultCmap: 0,
+      variants: [
+        {
+          id: "frame3d", label: "Portal Frame 3D C3D10 vs. [K]{d}={F}", dims: "1800 × 1200 × 40 mm",
+          unit: "MPa", min: 0, max: 266.3, camDist: 2500,
+          metrics: [
+            ["N2 Sway u_x (FEA vs EB)", "10.745 mm vs 10.814 mm", "Diff = -0.64% (< 2.0% PASS)"],
+            ["N3 Midspan u_y (FEA vs EB)", "-12.359 mm vs -12.482 mm", "Diff = +0.99% (< 2.0% PASS)"],
+            ["N4 Sway u_x (FEA vs EB)", "10.657 mm vs 10.791 mm", "Diff = -1.24% (< 2.0% PASS)"],
+            ["Reactions Ry1 / Ry5", "3.922 kN / 6.078 kN", "Diff = -0.30% / +0.20%"]
+          ],
+          build: () => {
+            const colL = buildBoxMesh(2, 24, 2, 40, 1200, 40,
+              (x, y) => Math.min(1, Math.abs(y / 1200 - 0.35) * 1.1),
+              (x, y) => { const u = y / 1200; return [65 * (3*u*u - 2*u*u*u), 0, 0]; });
+            colL.pos = colL.pos.map((v, k) => k % 3 === 0 ? v - 900 : v);
+            const colR = buildBoxMesh(2, 24, 2, 40, 1200, 40,
+              (x, y) => Math.min(1, 0.25 + 0.75 * (1 - y / 1200)),
+              (x, y) => { const u = y / 1200; return [65 * (3*u*u - 2*u*u*u), 0, 0]; });
+            colR.pos = colR.pos.map((v, k) => k % 3 === 0 ? v + 900 : v);
+            const beam = buildBoxMesh(36, 2, 2, 1840, 40, 40,
+              (x) => Math.min(1, 0.2 + 0.8 * Math.sin(Math.PI * x / 1840)),
+              (x) => { const u = x / 1840; return [65, -75 * Math.sin(Math.PI * u), 0]; });
+            beam.pos = beam.pos.map((v, k) => k % 3 === 1 ? v + 600 : v);
+            return mergeMeshes([colL, colR, beam]);
+          }
+        }
+      ]
+    },
+    ex04: {
+      title: "Ex. 04 — Linear Elastic Buckling (*BUCKLE): Euler Column & Open C-Channel",
+      desc: "Eigenvalue buckling verification in CalculiX C3D10 with *RIGID BODY end diaphragms, contrasting Euler columns (K = 2.0, K = 1.0) against coupled flexural-torsional buckling of a thin-walled C-channel.",
+      defaultCmap: 1,
+      variants: [
+        {
+          id: "4a_ff", label: "4A Euler Column · Fixed-Free (K = 2.0)", dims: "20 × 20 × 1000 mm",
+          unit: "Modal |U|", min: 0, max: 1.0, camDist: 1150,
+          metrics: [
+            ["Analytical Euler P_cr", "6.5797 kN", "sigma_cr = 16.45 MPa"],
+            ["CalculiX *BUCKLE Mode 1", "6.5702 kN", "Err = -0.145% (< 1.5% PASS)"],
+            ["Mode 3 (2nd Harmonic)", "58.983 kN", "9 * P_cr1 = 59.22 kN"],
+            ["Mesh (C3D10)", "4,354 nodes", "1,869 elements"]
+          ],
+          build: () => buildBoxMesh(2, 40, 2, 20, 1000, 20,
+            (x, y) => 1 - Math.cos(0.5 * Math.PI * y / 1000),
+            (x, y) => [70 * (1 - Math.cos(0.5 * Math.PI * y / 1000)), 0, 0])
+        },
+        {
+          id: "4a_pp", label: "4A Euler Column · Pinned-Pinned (K = 1.0)", dims: "20 × 20 × 1000 mm",
+          unit: "Modal |U|", min: 0, max: 1.0, camDist: 1150,
+          metrics: [
+            ["Analytical Euler P_cr", "26.3189 kN", "sigma_cr = 65.80 MPa"],
+            ["CalculiX *BUCKLE Mode 1", "26.1626 kN", "Err = -0.594% (< 1.5% PASS)"],
+            ["Mode 3 (2nd Harmonic)", "104.258 kN", "4 * P_cr1 = 105.28 kN"],
+            ["Mesh (C3D10)", "4,354 nodes", "1,869 elements"]
+          ],
+          build: () => buildBoxMesh(2, 40, 2, 20, 1000, 20,
+            (x, y) => Math.sin(Math.PI * y / 1000),
+            (x, y) => [55 * Math.sin(Math.PI * y / 1000), 0, 0])
+        },
+        {
+          id: "4b_m1", label: "4B Open C-Channel · Mode 1 (Weak-Axis)", dims: "40 × 20 × 3 × 800 mm",
+          unit: "Modal |U|", min: 0, max: 1.0, camDist: 920,
+          metrics: [
+            ["Euler Weak-Axis P_cr,y", "24.8591 kN", "Iy = 8,060.0 mm^4"],
+            ["CalculiX *BUCKLE Mode 1", "24.6704 kN", "Err = -0.759% (< 2.0% PASS)"],
+            ["Twist Ratio (Mode 1)", "0.000", "Pure weak_axis_flexural"],
+            ["Mesh (C3D10)", "38,504 nodes", "19,037 elements"]
+          ],
+          build: () => {
+            const disp = (x, y) => [0, 0, 48 * Math.sin(Math.PI * y / 800)];
+            const scal = (x, y) => Math.sin(Math.PI * y / 800);
+            const web = buildBoxMesh(4, 32, 1, 40, 800, 3, scal, disp);
+            const fl1 = buildBoxMesh(1, 32, 3, 3, 800, 17, scal, disp);
+            fl1.pos = fl1.pos.map((v, k) => k % 3 === 0 ? v - 18.5 : (k % 3 === 2 ? v + 10 : v));
+            const fl2 = buildBoxMesh(1, 32, 3, 3, 800, 17, scal, disp);
+            fl2.pos = fl2.pos.map((v, k) => k % 3 === 0 ? v + 18.5 : (k % 3 === 2 ? v + 10 : v));
+            return mergeMeshes([web, fl1, fl2]);
+          }
+        },
+        {
+          id: "4b_m3", label: "4B Open C-Channel · Mode 3 (Flexural-Torsional)", dims: "40 × 20 × 3 × 800 mm",
+          unit: "Modal |U|", min: 0, max: 1.0, camDist: 920,
+          metrics: [
+            ["Uncoupled Strong Euler", "157.2536 kN", "Ix = 50,986 mm^4"],
+            ["CalculiX Mode 3 (FT)", "113.3338 kN", "-27.9% drop vs uncoupled Ix"],
+            ["Vlasov Theory Ref.", "94.91 - 108.03 kN", "twist_ratio = 0.742 (Coupled)"],
+            ["Classification", "flexural_torsional", "Shear center offset x0 = -11.53 mm"]
+          ],
+          build: () => {
+            const disp = (x, y, z) => {
+              const s = Math.sin(Math.PI * y / 800);
+              const th = 0.65 * s;
+              const cx = x - 20, cz = z - 1.5;
+              return [42 * s - cz * th * 1.4, 0, cx * th * 1.4];
+            };
+            const scal = (x, y) => Math.sin(Math.PI * y / 800);
+            const web = buildBoxMesh(4, 32, 1, 40, 800, 3, scal, disp);
+            const fl1 = buildBoxMesh(1, 32, 3, 3, 800, 17, scal, disp);
+            fl1.pos = fl1.pos.map((v, k) => k % 3 === 0 ? v - 18.5 : (k % 3 === 2 ? v + 10 : v));
+            const fl2 = buildBoxMesh(1, 32, 3, 3, 800, 17, scal, disp);
+            fl2.pos = fl2.pos.map((v, k) => k % 3 === 0 ? v + 18.5 : (k % 3 === 2 ? v + 10 : v));
+            return mergeMeshes([web, fl1, fl2]);
+          }
+        }
+      ]
+    },
+    ex05: {
+      title: "Ex. 05 — Topology Optimization: Base vs. BESO 2D vs. 3D u_e CNC Filter",
+      desc: "Al 6061-T6 (E = 69 GPa, Sy = 276 MPa) half-symmetry MBB beam & 3-bore industrial bracket. Enforces CNC filter r_min = 4.0 mm, frozen collars >= 2.5 D, *BUCKLE lambda_1 > 2.0, and 0 negative Jacobians.",
+      defaultCmap: 2,
+      variants: [
+        {
+          id: "5a_cnc", label: "5A MBB · 3D u_e CNC Filter (R = 6.0 mm)", dims: "240 × 80 × 10 mm",
+          unit: "mJ/mm³", min: 0, max: 0.085, camDist: 310,
+          metrics: [
+            ["Mass Reduction", "28.15 %", "Target: 15–30 % (PASS)"],
+            ["Max von Mises / FoS", "110.23 MPa / 2.50", "Al 6061-T6 Sy = 276 MPa"],
+            ["*BUCKLE lambda_1", "43.563", "Target: > 2.0 (PASS)"],
+            ["Neg. Jacobians / u_e Ratio", "0 / 0.212", "Removed u_e 4.7x lower"]
+          ],
+          build: () => buildExtrudedGridMesh(96, 32, 240, 80, 10,
+            (i, j, x, y) => !MBB_POCKETS.some((p) => pointInPoly(x, y, p)),
+            (x, y) => { const bx = x / 240, by = y / 80; return Math.min(1, 0.15 + 0.85 * Math.abs(by - 0.5) * 1.8 * (1 - 0.65 * bx)); },
+            (x) => [0, -5.0 * Math.pow(x / 240, 1.4), 0])
+        },
+        {
+          id: "5a_beso", label: "5A MBB · BESO 2D Q4 (r_min = 8.0 mm)", dims: "240 × 80 × 10 mm",
+          unit: "Density", min: 0, max: 1.0, camDist: 310,
+          metrics: [
+            ["Mass Reduction", "25.00 %", "Target V* = 0.75 (PASS)"],
+            ["Compliance Ratio C/C0", "1.0970", "+21.5% specific stiffness"],
+            ["Frozen Collars", ">= 2.5 D (20x20 mm)", "Load pad & roller intact"],
+            ["Convergence", "17 iterations", "Q4 sensitivity + history avg"]
+          ],
+          build: () => buildExtrudedGridMesh(60, 20, 240, 80, 10,
+            (i, j) => BESO_5A_GRID[j][i] === "1",
+            (x, y) => Math.min(1, 0.25 + 0.75 * Math.abs(y / 80 - 0.5) * 1.7),
+            (x) => [0, -3.5 * Math.pow(x / 240, 1.4), 0])
+        },
+        {
+          id: "5a_base", label: "5A MBB · Solid Base (C3D10)", dims: "240 × 80 × 10 mm",
+          unit: "mJ/mm³", min: 0, max: 0.065, camDist: 310,
+          metrics: [
+            ["Baseline Mass", "0.5184 kg", "192,000 mm^3 Al 6061-T6"],
+            ["Max von Mises / FoS", "89.83 MPa / 3.07", "Compliance = 148.1 N·mm"],
+            ["*BUCKLE lambda_1", "59.258", "0 Negative Jacobians"],
+            ["Low-u_e Web Zone", "Identified", "Guides 3D CNC pockets"]
+          ],
+          build: () => buildExtrudedGridMesh(60, 20, 240, 80, 10,
+            () => true,
+            (x, y) => Math.min(1, 0.08 + 0.92 * Math.abs(y / 80 - 0.5) * 1.8 * (1 - 0.75 * (x / 240))),
+            (x) => [0, -3.0 * Math.pow(x / 240, 1.4), 0])
+        },
+        {
+          id: "5b_cnc", label: "5B Bracket · 3D u_e CNC Filter (R >= 4.5 mm)", dims: "200 × 100 × 12 mm",
+          unit: "mJ/mm³", min: 0, max: 0.032, camDist: 280,
+          metrics: [
+            ["Mass Reduction", "20.55 %", "Target: 15–30 % (PASS)"],
+            ["Max von Mises / FoS", "67.50 MPa / 4.09", "Al 6061-T6 Sy = 276 MPa"],
+            ["*BUCKLE lambda_1", "58.183", "Target: > 2.0 (PASS)"],
+            ["Neg. Jacobians / Collars", "0 / >= 2.5 D", "3x M10 bores preserved"]
+          ],
+          build: () => buildExtrudedGridMesh(80, 40, 200, 100, 12,
+            (i, j, x, y) => {
+              for (const [bx, by] of [[20,80],[20,20],[180,50]]) if (Math.hypot(x-bx, y-by) < 5.0) return false;
+              return !BRK_POCKETS.some((p) => pointInPoly(x, y, p));
+            },
+            (x, y) => Math.min(1, 0.12 + 0.85 * (1 - x / 220) * (0.4 + 0.6 * Math.abs(y - 50) / 50)),
+            (x) => [0, -4.2 * Math.pow(Math.max(0, x - 20) / 160, 1.5), 0])
+        },
+        {
+          id: "5b_beso", label: "5B Bracket · BESO 2D Q4 (r_min = 8.0 mm)", dims: "200 × 100 × 12 mm",
+          unit: "Density", min: 0, max: 1.0, camDist: 280,
+          metrics: [
+            ["Mass Reduction", "25.00 %", "Target V* = 0.75 (PASS)"],
+            ["Compliance Ratio C/C0", "1.0000", "+33.3% specific stiffness"],
+            ["Frozen Collars", ">= 2.5 D (R=12.5 mm)", "All 3 M10 bores protected"],
+            ["Convergence", "16 iterations", "Removes zero-ue corners"]
+          ],
+          build: () => buildExtrudedGridMesh(50, 25, 200, 100, 12,
+            (i, j) => BESO_5B_GRID[j][i] === "1",
+            (x, y) => Math.min(1, 0.2 + 0.8 * (1 - x / 200)),
+            (x) => [0, -3.0 * Math.pow(Math.max(0, x - 20) / 160, 1.5), 0])
+        },
+        {
+          id: "5b_base", label: "5B Bracket · Solid Base (C3D10)", dims: "200 × 100 × 12 mm",
+          unit: "mJ/mm³", min: 0, max: 0.024, camDist: 280,
+          metrics: [
+            ["Baseline Mass", "0.6404 kg", "3x M10 functional bores"],
+            ["Max von Mises / FoS", "55.72 MPa / 4.95", "Compliance = 123.7 N·mm"],
+            ["*BUCKLE lambda_1", "84.707", "0 Negative Jacobians"],
+            ["u_e Ratio (Removed/Ret.)", "0.4254", "Low-energy corner/web zones"]
+          ],
+          build: () => buildExtrudedGridMesh(50, 25, 200, 100, 12,
+            (i, j, x, y) => ![[20,80],[20,20],[180,50]].some(([bx,by]) => Math.hypot(x-bx, y-by) < 5.0),
+            (x, y) => Math.min(1, 0.08 + 0.9 * (1 - x / 210) * (0.35 + 0.65 * Math.abs(y - 50) / 50)),
+            (x) => [0, -2.5 * Math.pow(Math.max(0, x - 20) / 160, 1.5), 0])
+        }
+      ]
+    }
+  };
+
+  // -------------------------------------------------------------------------
+  // Minimal WebGL2 Renderer + Orbit/Pan/Zoom Camera
+  // -------------------------------------------------------------------------
+  const canvas = document.getElementById("gl-canvas");
+  const gl = canvas.getContext("webgl2", { antialias: true });
+  if (!gl) {
+    document.getElementById("webgl-fallback").style.display = "block";
+    canvas.style.display = "none";
+  }
+
+  const VS_SRC = `#version 300 es
+  in vec3 a_pos;
+  in vec3 a_norm;
+  in float a_scal;
+  in vec3 a_disp;
+  uniform mat4 u_mvp;
+  uniform mat3 u_nmat;
+  uniform float u_deform;
+  out vec3 v_norm;
+  out float v_scal;
+  void main() {
+    vec3 p = a_pos + u_deform * a_disp;
+    gl_Position = u_mvp * vec4(p, 1.0);
+    v_norm = normalize(u_nmat * a_norm);
+    v_scal = a_scal;
+  }`;
+
+  const FS_SRC = `#version 300 es
+  precision highp float;
+  in vec3 v_norm;
+  in float v_scal;
+  uniform vec3 u_lut[9];
+  uniform int u_isWire;
+  out vec4 outColor;
+  vec3 evalLut(float t) {
+    float x = clamp(t, 0.0, 1.0) * 8.0;
+    int i = int(min(7.0, floor(x)));
+    float f = x - float(i);
+    return mix(u_lut[i], u_lut[i + 1], f);
+  }
+  void main() {
+    if (u_isWire == 1) {
+      outColor = vec4(0.059, 0.090, 0.165, 0.42);
+      return;
+    }
+    vec3 n = normalize(v_norm);
+    if (!gl_FrontFacing) n = -n;
+    vec3 l1 = normalize(vec3(0.55, 0.72, 0.42));
+    vec3 l2 = normalize(vec3(-0.6, -0.3, 0.7));
+    float diff = 0.55 * max(dot(n, l1), 0.0) + 0.25 * max(dot(n, l2), 0.0) + 0.32;
+    vec3 baseCol = evalLut(v_scal);
+    outColor = vec4(clamp(baseCol * diff, 0.0, 1.0), 1.0);
+  }`;
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return sh;
+  }
+
+  let prog = null, vao = null, ibo = null, wbo = null;
+  let indexCount = 0, wireCount = 0;
+  if (gl) {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, VS_SRC));
+    gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, FS_SRC));
+    gl.linkProgram(prog);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  }
+
+  function mat4Persp(fovRad, asp, near, far) {
+    const f = 1.0 / Math.tan(fovRad / 2), nf = 1 / (near - far);
+    return [f/asp,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];
+  }
+  function mat4LookAt(eye, ctr, up) {
+    let zx = eye[0]-ctr[0], zy = eye[1]-ctr[1], zz = eye[2]-ctr[2];
+    const zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+    const xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+    return [xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+      -(xx*eye[0]+xy*eye[1]+xz*eye[2]), -(yx*eye[0]+yy*eye[1]+yz*eye[2]), -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1];
+  }
+  function mat4Mul(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+      out[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+    return out;
+  }
+
+  let curBenchKey = "ex01", curVarIdx = 0, curCmap = 0, deformScale = 1.0, animate = false, showWire = true;
+  const cam = { yaw: 0.65, pitch: 0.42, dist: 520, panX: 0, panY: 0 };
+
+  function uploadMesh(mesh) {
+    if (!gl) return;
+    if (vao) gl.deleteVertexArray(vao);
+    vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+
+    function bindAttr(name, data, size) {
+      const loc = gl.getAttribLocation(prog, name);
+      if (loc < 0) return;
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    }
+    bindAttr("a_pos", mesh.pos, 3);
+    bindAttr("a_norm", mesh.norm, 3);
+    bindAttr("a_scal", mesh.scal, 1);
+    bindAttr("a_disp", mesh.disp, 3);
+
+    ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW);
+    indexCount = mesh.idx.length;
+
+    wbo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, wbo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.wireIdx, gl.STATIC_DRAW);
+    wireCount = mesh.wireIdx.length;
+  }
+
+  function drawColorbar(cmapId, minV, maxV, unit) {
+    const c2 = document.getElementById("cbar-canvas");
+    const ctx = c2.getContext("2d");
+    for (let x = 0; x < c2.width; x++) {
+      const [r, g, b] = sampleCmap(cmapId, x / (c2.width - 1));
+      ctx.fillStyle = `rgb(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)})`;
+      ctx.fillRect(x, 0, 1, c2.height);
+    }
+    document.getElementById("cbar-title").textContent = unit;
+    document.getElementById("cbar-min").textContent = minV.toFixed(minV === 0 ? 1 : 2);
+    document.getElementById("cbar-mid").textContent = (0.5 * (minV + maxV)).toFixed(2);
+    document.getElementById("cbar-max").textContent = maxV.toFixed(maxV < 1 ? 3 : 1);
+  }
+
+  function loadSelection(resetCam) {
+    const b = BENCHMARKS[curBenchKey];
+    const v = b.variants[curVarIdx];
+    document.getElementById("viewport-title").textContent = v.label;
+    document.getElementById("viewport-dims").textContent = v.dims;
+    document.getElementById("bench-desc").textContent = b.desc;
+    const tbody = document.querySelector("#metrics-table tbody");
+    tbody.innerHTML = v.metrics.map(([k, val, ref]) =>
+      `<tr><td>${k}</td><td class="mono" style="font-weight:700;">${val}</td><td class="mono">${ref}</td></tr>`
+    ).join("");
+    if (resetCam) { cam.dist = v.camDist; cam.panX = 0; cam.panY = 0; cam.yaw = 0.65; cam.pitch = 0.42; }
+    drawColorbar(curCmap, v.min, v.max, v.unit);
+    uploadMesh(v.build());
+  }
+
+  function populateVariants(benchKey) {
+    curBenchKey = benchKey;
+    curVarIdx = 0;
+    const b = BENCHMARKS[benchKey];
+    curCmap = b.defaultCmap;
+    document.getElementById("cmap-select").value = String(curCmap);
+    const sel = document.getElementById("variant-select");
+    sel.innerHTML = b.variants.map((v, i) => `<option value="${i}">${v.label}</option>`).join("");
+    loadSelection(true);
+  }
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+      btn.classList.add("active");
+      populateVariants(btn.dataset.bench);
+    });
+  });
+  document.getElementById("variant-select").addEventListener("change", (e) => { curVarIdx = Number(e.target.value); loadSelection(true); });
+  document.getElementById("cmap-select").addEventListener("change", (e) => {
+    curCmap = Number(e.target.value);
+    const v = BENCHMARKS[curBenchKey].variants[curVarIdx];
+    drawColorbar(curCmap, v.min, v.max, v.unit);
+  });
+  document.getElementById("deform-slider").addEventListener("input", (e) => {
+    deformScale = Number(e.target.value);
+    document.getElementById("deform-val").textContent = deformScale.toFixed(2) + "×";
+  });
+  document.getElementById("chk-anim").addEventListener("change", (e) => { animate = e.target.checked; });
+  document.getElementById("chk-wire").addEventListener("change", (e) => { showWire = e.target.checked; });
+  document.querySelectorAll("[data-cam]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const m = btn.dataset.cam;
+      if (m === "iso") { cam.yaw = 0.65; cam.pitch = 0.42; }
+      else if (m === "xy") { cam.yaw = 0.0; cam.pitch = 0.0; }
+      else if (m === "xz") { cam.yaw = 0.0; cam.pitch = 1.52; }
+      else if (m === "yz") { cam.yaw = 1.57; cam.pitch = 0.0; }
+      cam.panX = 0; cam.panY = 0;
+    });
+  });
+
+  // Pointer orbit / pan / zoom
+  let dragging = false, panMode = false, lastX = 0, lastY = 0;
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true; panMode = (e.button === 2 || e.shiftKey);
+    lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if (panMode) { cam.panX -= dx * cam.dist * 0.0014; cam.panY += dy * cam.dist * 0.0014; }
+    else { cam.yaw += dx * 0.008; cam.pitch = Math.max(-1.52, Math.min(1.52, cam.pitch + dy * 0.008)); }
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    cam.dist = Math.max(60, Math.min(6000, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9)));
+  }, { passive: false });
+
+  function renderFrame(ts) {
+    if (gl && vao) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0.973, 0.980, 0.988, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      const eye = [
+        cam.panX + cam.dist * Math.cos(cam.pitch) * Math.sin(cam.yaw),
+        cam.panY + cam.dist * Math.sin(cam.pitch),
+        cam.dist * Math.cos(cam.pitch) * Math.cos(cam.yaw)
+      ];
+      const mvp = mat4Mul(mat4Persp(0.68, w / Math.max(1, h), 2.0, 15000.0), mat4LookAt(eye, [cam.panX, cam.panY, 0], [0, 1, 0]));
+      gl.useProgram(prog);
+      gl.bindVertexArray(vao);
+      gl.uniformMatrix4fv(gl.getUniformLocation(prog, "u_mvp"), false, mvp);
+      gl.uniformMatrix3fv(gl.getUniformLocation(prog, "u_nmat"), false, [1,0,0, 0,1,0, 0,0,1]);
+      const effDef = animate ? deformScale * (0.5 + 0.5 * Math.sin(ts * 0.003)) : deformScale;
+      gl.uniform1f(gl.getUniformLocation(prog, "u_deform"), effDef);
+
+      const flatLut = new Float32Array(27);
+      CMAPS[curCmap].forEach((rgb, k) => { flatLut[k*3] = rgb[0]; flatLut[k*3+1] = rgb[1]; flatLut[k*3+2] = rgb[2]; });
+      gl.uniform3fv(gl.getUniformLocation(prog, "u_lut"), flatLut);
+
+      gl.enable(gl.POLYGON_OFFSET_FILL);
+      gl.polygonOffset(1.0, 1.0);
+      gl.uniform1i(gl.getUniformLocation(prog, "u_isWire"), 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_INT, 0);
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+
+      if (showWire) {
+        gl.uniform1i(gl.getUniformLocation(prog, "u_isWire"), 1);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, wbo);
+        gl.drawElements(gl.LINES, wireCount, gl.UNSIGNED_INT, 0);
+      }
+    }
+    requestAnimationFrame(renderFrame);
+  }
+
+  populateVariants("ex01");
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
