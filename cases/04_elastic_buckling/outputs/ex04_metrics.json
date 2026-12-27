@@ -1,0 +1,119 @@
+{
+  "benchmark": "ex04_elastic_buckling",
+  "material": {
+    "key": "AISI_A36",
+    "name": "AISI A36 Structural Steel",
+    "E_MPa": 200000.0,
+    "nu": 0.3,
+    "Sy_MPa": 250.0,
+    "rho_kg_m3": 7850.0,
+    "kappa": 0.8333333333333334
+  },
+  "solver": "CalculiX 2.23 *BUCKLE + Gmsh 4.15.2 (C3D10 + *RIGID BODY diaphragms)",
+  "case_4a_euler_column": {
+    "nodes": 4354,
+    "elements": 1869,
+    "analytical": {
+      "area_mm2": 400.0,
+      "I_mm4": 13333.3333,
+      "fixed_free": {
+        "K": 2.0,
+        "Pcr_kN": 6.5797,
+        "sigma_cr_MPa": 16.449
+      },
+      "pinned_pinned": {
+        "K": 1.0,
+        "Pcr_kN": 26.3189,
+        "sigma_cr_MPa": 65.797
+      }
+    },
+    "fixed_free": {
+      "modes_kN": [
+        6.5702,
+        6.5702,
+        58.983,
+        58.9836
+      ],
+      "mode1_kN": 6.5702,
+      "err_mode1_pct": -0.145
+    },
+    "pinned_pinned": {
+      "modes_kN": [
+        26.1626,
+        26.1627,
+        104.2583,
+        104.2594
+      ],
+      "mode1_kN": 26.1626,
+      "err_mode1_pct": -0.594
+    }
+  },
+  "case_4b_open_c_channel": {
+    "nodes": 38504,
+    "elements": 19037,
+    "analytical": {
+      "area_mm2": 222.0,
+      "xc_mm": 6.0946,
+      "yc_mm": 20.0,
+      "Iy_mm4": 8060.01,
+      "Ix_mm4": 50986.0,
+      "Pcr_weak_y_kN": 24.8591,
+      "Pcr_strong_x_kN": 157.2536,
+      "Pcr_vlasov_ft_free_warp_kN": 94.908,
+      "Pcr_vlasov_ft_fixed_warp_kN": 108.026
+    },
+    "modes": [
+      {
+        "mode": 1,
+        "Pcr_kN": 24.6704,
+        "midspan_ux_norm": 0.0809,
+        "midspan_uy_norm": 0.0001,
+        "twist_ratio": 0.0,
+        "classification": "weak_axis_flexural"
+      },
+      {
+        "mode": 2,
+        "Pcr_kN": 97.448,
+        "midspan_ux_norm": 0.0203,
+        "midspan_uy_norm": 0.0,
+        "twist_ratio": 0.004,
+        "classification": "weak_axis_flexural"
+      },
+      {
+        "mode": 3,
+        "Pcr_kN": 113.3338,
+        "midspan_ux_norm": 0.0179,
+        "midspan_uy_norm": 0.0482,
+        "twist_ratio": 0.7421,
+        "classification": "flexural_torsional"
+      },
+      {
+        "mode": 4,
+        "Pcr_kN": 214.2628,
+        "midspan_ux_norm": 0.0093,
+        "midspan_uy_norm": 0.0002,
+        "twist_ratio": 0.0002,
+        "classification": "weak_axis_flexural"
+      },
+      {
+        "mode": 5,
+        "Pcr_kN": 220.9656,
+        "midspan_ux_norm": 0.0113,
+        "midspan_uy_norm": 0.0176,
+        "twist_ratio": 0.0046,
+        "classification": "flexural_torsional"
+      },
+      {
+        "mode": 6,
+        "Pcr_kN": 279.7127,
+        "midspan_ux_norm": 0.0178,
+        "midspan_uy_norm": 0.01,
+        "twist_ratio": 1.9979,
+        "classification": "flexural_torsional"
+      }
+    ],
+    "mode1_kN": 24.6704,
+    "err_mode1_vs_euler_y_pct": -0.759,
+    "first_flexural_torsional_kN": 113.3338
+  }
+}
