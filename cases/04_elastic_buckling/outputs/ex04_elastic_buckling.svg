@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="590" viewBox="0 0 1180 590">
+<rect x="0" y="0" width="1180" height="590" rx="0" fill="#FFFFFF"/>
+<rect x="16" y="14" width="1148" height="38" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="28" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Ex. 04 — Linear Elastic Buckling (*BUCKLE): Euler Column (4A) &amp; Open C-Channel (4B)</text>
+<rect x="16" y="62" width="566" height="368" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="16" y="62" width="566" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="28" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Case 4A: 20×20 mm Euler Column (L = 1000 mm) — *BUCKLE vs. Theory</text>
+<line x1="84" y1="378.0" x2="558" y2="378.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="76" y="382.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0</text>
+<line x1="84" y1="310.0" x2="558" y2="310.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="76" y="314.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">8</text>
+<line x1="84" y1="242.0" x2="558" y2="242.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="76" y="246.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">16</text>
+<line x1="84" y1="174.0" x2="558" y2="174.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="76" y="178.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">24</text>
+<line x1="84" y1="106.0" x2="558" y2="106.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="76" y="110.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">32</text>
+<rect x="84" y="106" width="474" height="272" rx="0" fill="none" stroke="#0F172A" stroke-width="1.1"/>
+<text x="34" y="242.0" text-anchor="middle" transform="rotate(-90 34 242.0)" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Critical Buckling Load P_cr (kN)</text>
+<rect x="158.5" y="322.1" width="40" height="55.9" rx="0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+<text x="178.5" y="316.1" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">6.580</text>
+<rect x="206.5" y="322.2" width="40" height="55.8" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="226.5" y="316.2" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0284C7">6.570</text>
+<text x="202.5" y="300.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E">err -0.14%</text>
+<text x="202.5" y="398" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Fixed-Free (K = 2.0)</text>
+<rect x="395.5" y="154.3" width="40" height="223.7" rx="0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+<text x="415.5" y="148.3" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">26.319</text>
+<rect x="443.5" y="155.6" width="40" height="222.4" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="463.5" y="149.6" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0284C7">26.163</text>
+<text x="439.5" y="133.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E">err -0.59%</text>
+<text x="439.5" y="398" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Pinned-Pinned (K = 1.0)</text>
+<rect x="598" y="62" width="566" height="368" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="598" y="62" width="566" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="610" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Case 4B: Open C-Channel (40×20×3, L = 800 mm) — Modal Spectrum</text>
+<line x1="670" y1="378.0" x2="1140" y2="378.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="662" y="382.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">0</text>
+<line x1="670" y1="317.6" x2="1140" y2="317.6" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="662" y="321.6" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">40</text>
+<line x1="670" y1="257.1" x2="1140" y2="257.1" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="662" y="261.1" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">80</text>
+<line x1="670" y1="196.7" x2="1140" y2="196.7" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="662" y="200.7" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">120</text>
+<line x1="670" y1="136.2" x2="1140" y2="136.2" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="662" y="140.2" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">160</text>
+<rect x="670" y="106" width="470" height="272" rx="0" fill="none" stroke="#0F172A" stroke-width="1.1"/>
+<text x="616" y="242.0" text-anchor="middle" transform="rotate(-90 616 242.0)" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Critical Buckling Load P_cr (kN)</text>
+<rect x="695.0" y="340.4" width="44" height="37.6" rx="0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+<text x="717.0" y="334.4" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">24.86</text>
+<text x="717.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Euler Weak Iy</text>
+<rect x="789.0" y="340.7" width="44" height="37.3" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="811.0" y="334.7" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0284C7">24.67</text>
+<text x="811.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">CCX Mode 1</text>
+<rect x="883.0" y="234.6" width="44" height="143.4" rx="0" fill="#0F766E" stroke="#0F172A" stroke-width="1.0"/>
+<text x="905.0" y="228.6" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F766E">94.91</text>
+<text x="905.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Vlasov FT</text>
+<rect x="977.0" y="206.7" width="44" height="171.3" rx="0" fill="#B91C1C" stroke="#0F172A" stroke-width="1.0"/>
+<text x="999.0" y="200.7" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#B91C1C">113.33</text>
+<text x="999.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">CCX FT Mode</text>
+<rect x="1071.0" y="140.4" width="44" height="237.6" rx="0" fill="#475569" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1093.0" y="134.4" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#475569">157.25</text>
+<text x="1093.0" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Euler Strong Ix</text>
+<rect x="16" y="442" width="1148" height="134" rx="0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="28" y="454" width="14" height="14" rx="0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+<text x="48" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Analytical Euler Reference</text>
+<rect x="240" y="454" width="14" height="14" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="260" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">CalculiX *BUCKLE (C3D10)</text>
+<rect x="460" y="454" width="14" height="14" rx="0" fill="#0F766E" stroke="#0F172A" stroke-width="1.0"/>
+<text x="480" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Vlasov Flexural-Torsional Theory</text>
+<rect x="720" y="454" width="14" height="14" rx="0" fill="#B91C1C" stroke="#0F172A" stroke-width="1.0"/>
+<text x="740" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">3D Coupled Flexural-Torsional Mode</text>
+<line x1="16" y1="478" x2="1164" y2="478" stroke="#0F172A" stroke-width="1.0"/>
+<text x="28" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Benchmark Case</text>
+<text x="300" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Analytical Ref. (kN)</text>
+<text x="495" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">CalculiX *BUCKLE (kN)</text>
+<text x="695" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Error / Ratio</text>
+<text x="860" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Dominant Mode Physics</text>
+<text x="28" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">4A Euler Fixed-Free (K=2.0)</text>
+<text x="300" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">6.5797</text>
+<text x="495" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">6.5702</text>
+<text x="695" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-0.14%</text>
+<text x="860" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Quarter-cosine bending</text>
+<text x="28" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">4A Euler Pinned-Pinned (K=1.0)</text>
+<text x="300" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">26.3189</text>
+<text x="495" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">26.1626</text>
+<text x="695" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-0.59%</text>
+<text x="860" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Half-sine weak/strong bending</text>
+<text x="28" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">4B Open C-Channel (40×20×3)</text>
+<text x="300" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">24.8591 (Iy)</text>
+<text x="495" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">24.6704 / FT=113.33</text>
+<text x="695" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-0.76% (M1)</text>
+<text x="860" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Weak-axis + coupled FT &lt; Ix Euler</text>
+</svg>
