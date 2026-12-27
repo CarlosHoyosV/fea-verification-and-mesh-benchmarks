@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="590" viewBox="0 0 1180 590">
+<rect x="0" y="0" width="1180" height="590" rx="0" fill="#FFFFFF"/>
+<rect x="16" y="14" width="1148" height="38" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="28" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Ex. 03 — Hyperstatic Portal Frame: Direct Matrix Stiffness [K]{d}={F} vs. CalculiX 3D C3D10</text>
+<rect x="16" y="62" width="566" height="368" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="16" y="62" width="566" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="28" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Deformed Shape (20× Exaggerated) &amp; Applied Loads</text>
+<polyline fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" points="111.0,372.0 111.0,162.0 281.0,162.0 451.0,162.0 451.0,372.0"/>
+<line x1="93.0" y1="372.0" x2="129.0" y2="372.0" stroke="#0F172A" stroke-width="2.2"/>
+<line x1="433.0" y1="372.0" x2="469.0" y2="372.0" stroke="#0F172A" stroke-width="2.2"/>
+<polyline fill="none" stroke="#0F172A" stroke-width="2.4" points="111.0,372.0 151.9,162.1 321.8,205.7 491.8,162.1 451.0,372.0"/>
+<circle cx="151.6" cy="162.0" r="5.0" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+<text x="159.6" y="154.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0284C7">N2</text>
+<circle cx="321.5" cy="205.3" r="5.0" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+<text x="329.5" y="197.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0284C7">N3</text>
+<circle cx="491.3" cy="162.1" r="5.0" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+<text x="499.3" y="154.1" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0284C7">N4</text>
+<line x1="53.0" y1="162.0" x2="103.0" y2="162.0" stroke="#B91C1C" stroke-width="2.6"/>
+<polygon points="107.0,162.0 97.0,157.0 97.0,167.0" fill="#B91C1C"/>
+<text x="49.0" y="154.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">Fx = +4 kN</text>
+<line x1="281.0" y1="110.0" x2="281.0" y2="154.0" stroke="#B91C1C" stroke-width="2.6"/>
+<polygon points="281.0,158.0 276.0,148.0 286.0,148.0" fill="#B91C1C"/>
+<text x="289.0" y="124.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">Fy = -10 kN</text>
+<rect x="598" y="62" width="566" height="368" rx="0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<rect x="598" y="62" width="566" height="28" rx="0" fill="#EBF1F6" stroke="#0F172A" stroke-width="1.2"/>
+<text x="610" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">CalculiX 3D C3D10 vs. 1D [K]{d}={F} (% Difference)</text>
+<line x1="668" y1="347.2" x2="1140" y2="347.2" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="660" y="351.2" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">-2.0%</text>
+<line x1="668" y1="293.6" x2="1140" y2="293.6" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="660" y="297.6" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">-1.0%</text>
+<line x1="668" y1="240.0" x2="1140" y2="240.0" stroke="#0F172A" stroke-width="1.4"/>
+<text x="660" y="244.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">+0.0%</text>
+<line x1="668" y1="186.4" x2="1140" y2="186.4" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="660" y="190.4" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">+1.0%</text>
+<line x1="668" y1="132.8" x2="1140" y2="132.8" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="660" y="136.8" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#475569">+2.0%</text>
+<rect x="668" y="106" width="472" height="268" rx="0" fill="none" stroke="#0F172A" stroke-width="1.1"/>
+<text x="676" y="127.8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">±2.0% Acceptance Band</text>
+<rect x="687.3" y="240.0" width="40" height="34.3" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="707.3" y="287.3" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">-0.64%</text>
+<text x="707.3" y="392" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">ux2</text>
+<rect x="766.0" y="187.0" width="40" height="53.0" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="786.0" y="181.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">+0.99%</text>
+<text x="786.0" y="392" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">|uy3|</text>
+<rect x="844.7" y="240.0" width="40" height="66.2" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="864.7" y="319.2" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">-1.24%</text>
+<text x="864.7" y="392" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">ux4</text>
+<rect x="923.3" y="240.0" width="40" height="16.2" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="943.3" y="269.2" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">-0.30%</text>
+<text x="943.3" y="392" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Ry1</text>
+<rect x="1002.0" y="229.5" width="40" height="10.5" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1022.0" y="223.5" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">+0.20%</text>
+<text x="1022.0" y="392" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Ry5</text>
+<rect x="1080.7" y="240.0" width="40" height="35.1" rx="0" fill="#0284C7" stroke="#0F172A" stroke-width="1.0"/>
+<text x="1100.7" y="288.1" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">-0.65%</text>
+<text x="1100.7" y="392" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">|Rx5|</text>
+<rect x="16" y="442" width="1148" height="134" rx="0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"/>
+<line x1="28" y1="462" x2="60" y2="462" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="68" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Undeformed Frame</text>
+<line x1="220" y1="462" x2="252" y2="462" stroke="#0F172A" stroke-width="2.4"/>
+<text x="260" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">1D Direct Stiffness [K]{d}={F}</text>
+<circle cx="515" cy="462" r="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+<text x="528" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">CalculiX 3D C3D10 (9157 elems)</text>
+<line x1="16" y1="478" x2="1164" y2="478" stroke="#0F172A" stroke-width="1.0"/>
+<text x="28" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Quantity</text>
+<text x="150" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1D Matrix (EB)</text>
+<text x="275" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">CalculiX 3D C3D10</text>
+<text x="425" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Diff (%)</text>
+<text x="595" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Quantity</text>
+<text x="725" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1D Matrix (EB)</text>
+<text x="855" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">CalculiX 3D C3D10</text>
+<text x="1015" y="497" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Diff (%)</text>
+<text x="28" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">N2 ux (mm)</text>
+<text x="150" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">10.8137</text>
+<text x="275" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">10.7445</text>
+<text x="425" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-0.64%</text>
+<text x="595" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Ry1 (N)</text>
+<text x="725" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">3933.5</text>
+<text x="855" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">3921.6</text>
+<text x="1015" y="519" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-0.30%</text>
+<text x="28" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">N3 uy (mm)</text>
+<text x="150" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-12.4821</text>
+<text x="275" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-12.3587</text>
+<text x="425" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">+0.99%</text>
+<text x="595" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Ry5 (N)</text>
+<text x="725" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">6066.5</text>
+<text x="855" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">6078.4</text>
+<text x="1015" y="540" font-family="Consolas, monospace" font-size="11" fill="#0F172A">+0.20%</text>
+<text x="28" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">N4 ux (mm)</text>
+<text x="150" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">10.7906</text>
+<text x="275" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">10.6572</text>
+<text x="425" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-1.24%</text>
+<text x="595" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">Rx5 (N)</text>
+<text x="725" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-4107.9</text>
+<text x="855" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-4134.8</text>
+<text x="1015" y="561" font-family="Consolas, monospace" font-size="11" fill="#0F172A">-0.65%</text>
+</svg>
